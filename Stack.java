@@ -64,4 +64,17 @@ public class Stack<E> implements StackInterface<E>
             head.value = null;
         }
     }
+    
+    public int search(Object obj){
+        E value = (E) obj;
+        int position = 0;
+        Node<E> finger = head;
+        while (finger.next != value || finger.next != null){
+            position++;
+        }
+        if (finger.next != value){
+            position = -1;
+        }
+        return position;
+    }
 }
