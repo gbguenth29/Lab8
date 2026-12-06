@@ -60,9 +60,7 @@ public class Stack<E> implements StackInterface<E>
     }
 
     public void clear(){
-        if (head != null){
-            head.value = null;
-        }
+        head = null;
     }
 
     public int search(Object obj){
@@ -93,7 +91,10 @@ public class Stack<E> implements StackInterface<E>
         StringBuffer sb = new StringBuffer();
         Node<E> finger = head;
         while (finger != null){
-            sb.append(finger.value + " ");
+            sb.append(finger.value);
+            if (finger.next != null){
+                sb.append(" ");
+            }
             finger = finger.next;
         }
         return sb.toString();
