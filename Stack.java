@@ -69,12 +69,14 @@ public class Stack<E> implements StackInterface<E>
         E value = (E) obj;
         int position = 0;
         Node<E> finger = head;
-        while (finger.next != value || finger.next != null){
+        while (finger.value != value || finger != null){
+            finger = finger.next;
             position++;
         }
-        if (finger.next != value){
+        if (finger.value != value){
             position = -1;
         }
         return position;
     }
+    
 }
