@@ -88,4 +88,14 @@ public class Stack<E> implements StackInterface<E>
         }
         return position;
     }
+    
+    public String toString(){
+        StringBuffer sb = new StringBuffer();
+        Node<E> finger = head;
+        while (finger != null){
+            sb.append(finger.value + " ");
+            finger = finger.next;
+        }
+        return sb.toString();
+    }
 }
