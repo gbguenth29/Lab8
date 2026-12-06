@@ -12,8 +12,8 @@ public class PostFixCalculator
         Scanner sc = new Scanner(System.in);
         System.out.println("Please enter a postfix expression or 'done' to end.");
         String input = sc.nextLine();
-        if (!input.equals("done")){
-            Stack<Integer> myStack = new Stack<Integer>();
+        while (!input.equals("done")){
+            Stack<Double> myStack = new Stack<Double>();
             String[] inp = input.split(" ");
 
             for (int i = 0; i < inp.length; i++){
@@ -21,9 +21,9 @@ public class PostFixCalculator
 
                 //check for operators
                 if (value.equals("-") || value.equals("+") || value.equals("*") || value.equals("/")){
-                    int second = myStack.pop();
-                    int first = myStack.pop();
-                    int answer = 0;
+                    double second = myStack.pop();
+                    double first = myStack.pop();
+                    double answer = 0;
 
                     //perform operation
                     if (value.equals("-")){
@@ -38,11 +38,12 @@ public class PostFixCalculator
                     myStack.push(answer);
                 } else {
                     //otherwise add the number to the stack
-                    myStack.push(Integer.valueOf(value));
+                    myStack.push(Double.valueOf(value));
                 }
             }
-
-            System.out.println("The expression " + inp.toString() + " evalues to " + myStack.toString());
+            double result = myStack.pop();
+            
+            System.out.println("The expression " + input + " evalues to " + result);
             System.out.println("Press Enter to continue");
             input = sc.nextLine();
             if (input.isEmpty()){
