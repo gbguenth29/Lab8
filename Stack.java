@@ -53,8 +53,12 @@ public class Stack<E> implements StackInterface<E>
     }
     
     public boolean isEmpty(){
+        if (head.next == null){
+            return true;
+        }
         return false;
     }
+    
     public void clear(){
         
     }
