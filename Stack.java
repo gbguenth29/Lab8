@@ -47,22 +47,21 @@ public class Stack<E> implements StackInterface<E>
 
     public E peek(){
         if (head == null){
-            throw new NullPointerException("The stack is empty.");
+            return null;
         }
         return head.value;
     }
 
     public boolean isEmpty(){
-        if (head.next == null){
+        if (head == null){
             return true;
         }
         return false;
     }
 
     public void clear(){
-        if (head == null){
-            throw new NullPointerException("The stack is empty.");
+        if (head != null){
+            head.value = null;
         }
-        head.value = null;
     }
 }
