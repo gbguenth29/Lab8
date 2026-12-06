@@ -15,6 +15,9 @@ public class ConvertToBinary
         while (!input.equals("done")){
             Integer number = Integer.valueOf(input);
             Stack<Integer> stack = new Stack<Integer>();
+            if (number == 0){
+                stack.push(0);
+            }
             while (number > 0){
                 if (number % 2 == 0){
                     stack.push(0);
@@ -36,8 +39,6 @@ public class ConvertToBinary
                 System.out.print("\u000C");
                 System.out.println("Enter an integer from 0 to 2,147,483,647 (inclusive). type 'done' to stop.");
                 input = sc.next();
-            } else { 
-                sc.close();
             }
         }
     }
