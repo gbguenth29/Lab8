@@ -36,13 +36,20 @@ public class Stack<E> implements StackInterface<E>
     }
     
     public E pop(){
+        Node<E> returnNode = new Node(head.value, head.next);
         if (head == null){
             throw new NullPointerException("The stack is empty.");
+        } else {
+            head = head.next;
         }
+        return returnNode.value;
     }
     
     public E peek(){
-        
+        if (head == null){
+            throw new NullPointerException("The stack is empty.");
+        }
+        return head.value;
     }
     
     public boolean isEmpty(){
