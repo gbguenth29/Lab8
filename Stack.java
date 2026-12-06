@@ -66,7 +66,7 @@ public class Stack<E> implements StackInterface<E>
     }
 
     public int search(Object obj){
-        int position = 0;
+        int position = 1;
         boolean found = false;
         Node<E> finger = head;
         while (finger != null && found == false){
