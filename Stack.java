@@ -26,4 +26,29 @@ public class Stack<E> implements StackInterface<E>
     }
 
     //add the required methods here
+    public void push(E element){
+        if (head == null){
+            head = new Node(element, null);
+        } else {
+            Node<E> nodeAdd = new Node(element, head);
+            head = nodeAdd;
+        }
+    }
+    
+    public E pop(){
+        if (head == null){
+            throw new NullPointerException("The stack is empty.");
+        }
+    }
+    
+    public E peek(){
+        
+    }
+    
+    public boolean isEmpty(){
+        return false;
+    }
+    public void clear(){
+        
+    }
 }
