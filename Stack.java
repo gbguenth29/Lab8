@@ -1,8 +1,8 @@
 /**
  * Implements a generic stack.  
  * 
- * @author (names)
- * @version (date)
+ * @author Grace Guenthner
+ * @version 12.06.26
  */
 public class Stack<E> implements StackInterface<E>
 {
