@@ -14,21 +14,26 @@ public class ConvertToBinary
         String input = sc.next();
         while (!input.equals("done")){
             Integer number = Integer.valueOf(input);
-            StringBuffer sb = new StringBuffer();
+            Stack<Integer> stack = new Stack<Integer>();
             while (number > 0){
                 if (number % 2 == 0){
-                    sb.insert(0, 0);
+                    stack.push(0);
                 } else {
-                    sb.insert(0, 1);
+                    stack.push(1);
                 }
                 number = number/2;
             }
 
-            System.out.println("The equivalent binary number is: " + sb.toString());
+            System.out.println("The equivalent binary number is: ");
+            while (!stack.isEmpty()){
+                System.out.print(stack.pop());
+            }
+            System.out.println();
             System.out.println("Press Enter to continue");
-            if (sc.nextLine().isEmpty()){
-                System.out.print("\033[H\033[2J");
-                System.out.flush();
+            sc.nextLine();
+            input = sc.nextLine();
+            if (input.isEmpty()){
+                System.out.print("\u000C");
                 System.out.println("Enter an integer from 0 to 2,147,483,647 (inclusive). type 'done' to stop.");
                 input = sc.next();
             } else { 
