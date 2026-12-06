@@ -34,7 +34,7 @@ public class Stack<E> implements StackInterface<E>
             head = nodeAdd;
         }
     }
-    
+
     public E pop(){
         Node<E> returnNode = new Node(head.value, head.next);
         if (head == null){
@@ -44,22 +44,25 @@ public class Stack<E> implements StackInterface<E>
         }
         return returnNode.value;
     }
-    
+
     public E peek(){
         if (head == null){
             throw new NullPointerException("The stack is empty.");
         }
         return head.value;
     }
-    
+
     public boolean isEmpty(){
         if (head.next == null){
             return true;
         }
         return false;
     }
-    
+
     public void clear(){
-        
+        if (head == null){
+            throw new NullPointerException("The stack is empty.");
+        }
+        head.value = null;
     }
 }
