@@ -28,4 +28,58 @@ public class Queue<E> implements QueueInterface<E>
         head = null;
         tail = null;
     }
+
+    public void enqueue(E element){
+        Node<E> add = new Node(element, null);
+        if (head != null){
+            tail.next = add;
+        } else {
+            tail = add;
+            head = add;
+        }
+    }
+
+    public E getFront(){
+        if (head == null){
+            return null;
+        } else {
+            return head.value;
+        }
+    }
+
+    public boolean isEmpty(){
+        if (head == null){
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    public void clear(){
+        head = null;
+        head.next = null;
+    }
+
+    public E dequeue(){
+        if (head == null){
+            return null;
+        } else {
+            Node<E> front = head;
+            head = head.next;
+            return front.value;
+        }
+    }
+
+    public String toString(){
+        StringBuffer sb = new StringBuffer();
+        Node<E> finger = head;
+        while (finger != null){
+            sb.append(finger.value);
+            if (finger.next != null){
+                sb.append(" ");
+            }
+            finger = finger.next;
+        }
+        return sb.toString();
+    }
 }
