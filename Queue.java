@@ -33,6 +33,7 @@ public class Queue<E> implements QueueInterface<E>
         Node<E> add = new Node(element, null);
         if (head != null){
             tail.next = add;
+            tail = add;
         } else {
             tail = add;
             head = add;
@@ -57,7 +58,7 @@ public class Queue<E> implements QueueInterface<E>
 
     public void clear(){
         head = null;
-        head.next = null;
+        tail = null;
     }
 
     public E dequeue(){
@@ -66,6 +67,10 @@ public class Queue<E> implements QueueInterface<E>
         } else {
             Node<E> front = head;
             head = head.next;
+            if (head == null){
+                tail = null;
+            }
+            
             return front.value;
         }
     }
